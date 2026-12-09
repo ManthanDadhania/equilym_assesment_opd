@@ -1,0 +1,69 @@
+<div class="login-screen">
+  <section class="login-card">
+    <div class="login-photo" role="img" aria-label="Doctor holding a stethoscope"></div>
+
+    <div class="login-form-side">
+      <div class="login-form-content">
+        <div class="mobile-brand">
+          <span class="brand-mark">OPD</span>
+          <span>OPD Management</span>
+        </div>
+
+        <p class="login-kicker">OPD MANAGEMENT</p>
+        <h1>Sign In to your account</h1>
+        <p class="login-intro">Welcome back. Please enter your details to continue.</p>
+
+        <form (ngSubmit)="submit()" #loginForm="ngForm">
+          <label class="login-field">
+            <span>Email or username</span>
+            <div class="field-control">
+              <input
+                name="username"
+                [(ngModel)]="username"
+                required
+                autocomplete="username"
+                placeholder="Enter your username">
+              <span class="field-symbol" aria-hidden="true">✉</span>
+            </div>
+          </label>
+
+          <label class="login-field">
+            <span>Password</span>
+            <div class="field-control">
+              <input
+                name="password"
+                [(ngModel)]="password"
+                required
+                [type]="showPassword ? 'text' : 'password'"
+                autocomplete="current-password"
+                placeholder="Enter your password">
+              <button class="password-toggle" type="button" (click)="showPassword = !showPassword">
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </label>
+
+          <div class="login-options">
+            <label class="remember-option">
+              <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
+              <span>Remember me</span>
+            </label>
+            <span class="demo-hint">Demo access</span>
+          </div>
+
+          <p class="login-error" *ngIf="error">{{ error }}</p>
+          <button class="sign-in-button" type="submit" [disabled]="loginForm.invalid || loading">
+            {{ loading ? 'Signing in...' : 'Sign in' }}
+          </button>
+        </form>
+
+        <div class="login-divider"><span>DEMO ACCOUNT</span></div>
+        <div class="demo-credentials">
+          <span><strong>Username</strong> admin</span>
+          <span><strong>Password</strong> opd123</span>
+        </div>
+        <p class="login-note">For assignment demonstration only.</p>
+      </div>
+    </div>
+  </section>
+</div>

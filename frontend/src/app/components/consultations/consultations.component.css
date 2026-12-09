@@ -1,0 +1,3 @@
+@import '../shared.css';
+.layout { display:grid; grid-template-columns:360px minmax(0,1fr); gap:18px; align-items:start; }
+@media(max-width:950px){.layout{grid-template-columns:1fr}}

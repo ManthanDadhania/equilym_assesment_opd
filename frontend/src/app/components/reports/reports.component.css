@@ -1,0 +1,337 @@
+@import '../shared.css';
+
+/* Dashboard heading */
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 26px;
+    animation: fadeUp .3s ease both;
+}
+
+.dashboard-heading h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 500;
+    color: #20252b;
+    line-height: 1.4;
+}
+
+.dashboard-heading .sub {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #626e79;
+    line-height: 1.6;
+}
+
+/* Refresh button */
+.refresh-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #fff;
+    color: #0864c8;
+    border: 1px solid #d5e1ed;
+    padding: 12px 17px;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.refresh-button:hover {
+    background: #f0f6fc;
+    box-shadow: none;
+}
+
+.refresh-button span {
+    font-size: 19px;
+}
+
+/* Statistics cards */
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.metric-card {
+    min-height: 135px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 21px;
+    background: #fff;
+    border: 1px solid #e2e7ec;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(30, 55, 80, .035);
+    animation: fadeUp .38s ease both;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 17px rgba(30, 55, 80, .09);
+}
+
+.metric-card:nth-child(2) {
+    animation-delay: .05s;
+}
+
+.metric-card:nth-child(3) {
+    animation-delay: .1s;
+}
+
+.metric-card:nth-child(4) {
+    animation-delay: .15s;
+}
+
+/* Statistic icons */
+.metric-icon {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 28px;
+}
+
+.appointments-icon {
+    background: #1685d4;
+    color: #fff;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08);
+}
+
+.patients-icon {
+    background: #39a879;
+    color: #fff;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08);
+}
+
+.doctors-icon {
+    background: #6966c9;
+    color: #fff;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08);
+}
+
+.completed-icon {
+    background: #df6266;
+    color: #fff;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08);
+}
+
+/* Card typography */
+.metric-card p {
+    margin: 0 0 6px;
+    color: #303943;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.metric-card strong {
+    display: block;
+    color: #20252b;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.metric-card small {
+    display: block;
+    margin-top: 6px;
+    color: #697681;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Lower dashboard panels */
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 19px;
+}
+
+.dashboard-panel {
+    background: #fff;
+    border: 1px solid #e2e7ec;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 7px rgba(30, 55, 80, .035);
+    animation: fadeUp .42s ease both;
+}
+
+/* Panel headings */
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    color: #242a30;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.panel-subtitle {
+    color: #697681;
+    font-size: 13px;
+}
+
+/* Quick access workflow */
+.workflow-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.workflow-list a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 3px;
+    border-bottom: 1px solid #edf0f3;
+    text-decoration: none;
+    color: #303840;
+    transition: background .16s, padding .16s;
+}
+
+.workflow-list a:last-child {
+    border-bottom: 0;
+}
+
+.workflow-list a:hover {
+    background: #f8fbfe;
+    padding-left: 8px;
+}
+
+.workflow-icon {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 21px;
+}
+
+.workflow-icon.blue {
+    background: #e8f3fc;
+    color: #1874c4;
+}
+
+.workflow-icon.green {
+    background: #eaf6f0;
+    color: #32966b;
+}
+
+.workflow-icon.purple {
+    background: #efeffb;
+    color: #6966c9;
+}
+
+.workflow-list a span:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.workflow-list strong {
+    font-size: 15px;
+    font-weight: 500;
+    color: #303943;
+}
+
+.workflow-list small {
+    color: #697681;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.panel-arrow {
+    color: #697681;
+    font-size: 24px;
+}
+
+/* OPD summary */
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 2px;
+    border-bottom: 1px solid #edf0f3;
+    color: #596673;
+    font-size: 14px;
+}
+
+.summary-row strong {
+    color: #252b31;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.summary-note {
+    margin-top: 19px;
+    padding: 14px;
+    border-radius: 5px;
+    background: #f0f6fc;
+    color: #526f88;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Loading */
+.loading-card {
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e2e7ec;
+    border-radius: 8px;
+    color: #697681;
+    font-size: 15px;
+}
+
+/* Responsive layout */
+@media(max-width: 1050px) {
+    .report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 750px) {
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 26px;
+    }
+
+    .metric-card {
+        min-height: 110px;
+    }
+
+    .dashboard-panel {
+        padding: 17px;
+    }
+
+    .panel-heading {
+        flex-wrap: wrap;
+    }
+}

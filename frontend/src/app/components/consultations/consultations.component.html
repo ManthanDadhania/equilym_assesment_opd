@@ -1,0 +1,44 @@
+<section class="heading">
+  <div><p class="eyebrow">CONSULTATION</p><h1>Doctor consultation summary</h1><p class="sub">Record vitals and notes for a patient's appointment.</p></div>
+</section>
+<div class="layout">
+  <section class="panel">
+    <h2>Consultation details</h2>
+    <form (ngSubmit)="save()" #consultForm="ngForm">
+      <label>Patient
+        <select name="patient" [(ngModel)]="patientId" (ngModelChange)="patientChanged()" required>
+          <option [ngValue]="0" disabled>Select patient</option>
+          <option *ngFor="let p of patients" [ngValue]="p.id">{{ p.name }} — {{ p.phone }}</option>
+        </select>
+      </label>
+      <label>Appointment
+        <select name="appointment" [(ngModel)]="appointmentId" required>
+          <option [ngValue]="0" disabled>Select appointment</option>
+          <option *ngFor="let a of appointments" [ngValue]="a.id">{{ a.appointmentDateTime | date:'short' }} · Dr. {{ a.doctorName }}</option>
+        </select>
+      </label>
+      <div class="two">
+        <label>Blood pressure<input name="bp" [(ngModel)]="bloodPressure" required placeholder="e.g. 120/80"></label>
+        <label>Pulse<input name="pulse" [(ngModel)]="pulse" required placeholder="e.g. 72 bpm"></label>
+      </div>
+      <label>Notes<textarea name="notes" [(ngModel)]="notes" rows="4" placeholder="Short consultation notes"></textarea></label>
+      <button type="submit" [disabled]="consultForm.invalid || !patientId || !appointmentId">Mark consultation complete</button>
+    </form>
+    <p class="success" *ngIf="message">{{ message }}</p><p class="error" *ngIf="error">{{ error }}</p>
+  </section>
+  <section class="panel">
+    <div class="list-head"><div><h2>Completed consultations</h2><p class="sub">Choose a patient to view their completed records.</p></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Appointment</th><th>Doctor</th><th>Blood pressure</th><th>Pulse</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let c of consultations">
+            <td>{{ c.appointment?.appointmentDateTime | date:'short' }}</td><td>{{ c.appointment?.doctorName }}</td>
+            <td>{{ c.bloodPressure }}</td><td>{{ c.pulse }}</td><td>{{ c.notes || '—' }}</td>
+          </tr>
+          <tr *ngIf="consultations.length === 0"><td colspan="5" class="empty">No completed consultations for this patient.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

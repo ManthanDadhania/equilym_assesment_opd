@@ -1,0 +1,42 @@
+<section class="heading">
+  <div><p class="eyebrow">PATIENTS</p><h1>Patient registration</h1><p class="sub">Add a patient or find an existing record.</p></div>
+</section>
+
+<div class="layout">
+  <section class="panel">
+    <h2>New patient</h2>
+    <form (ngSubmit)="addPatient()" #patientForm="ngForm">
+      <label>Full name<input name="name" [(ngModel)]="form.name" required placeholder="Enter patient name"></label>
+      <div class="two">
+        <label>Gender
+          <select name="gender" [(ngModel)]="form.gender" required>
+            <option value="" disabled>Select gender</option><option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </label>
+        <label>Age<input name="age" type="number" min="0" max="120" [(ngModel)]="form.age" required></label>
+      </div>
+      <label>Phone number<input name="phone" [(ngModel)]="form.phone" required maxlength="20" placeholder="Enter phone number"></label>
+      <button type="submit" [disabled]="patientForm.invalid">Add patient</button>
+    </form>
+    <p class="success" *ngIf="message">{{ message }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="list-head"><div><h2>Patient list</h2><p class="sub">Search by name or phone number.</p></div></div>
+    <div class="search-row">
+      <input [(ngModel)]="search" name="search" placeholder="Search patients">
+      <button type="button" class="secondary" (click)="loadPatients()">Search</button>
+      <button type="button" class="plain" (click)="search=''; loadPatients()">Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Gender</th><th>Age</th><th>Phone</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let patient of patients"><td>{{ patient.name }}</td><td>{{ patient.gender }}</td><td>{{ patient.age }}</td><td>{{ patient.phone }}</td></tr>
+          <tr *ngIf="patients.length === 0"><td colspan="4" class="empty">No patients found.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

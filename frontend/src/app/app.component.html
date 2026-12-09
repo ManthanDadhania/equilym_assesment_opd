@@ -1,0 +1,42 @@
+<div class="app-shell" *ngIf="auth.isLoggedIn(); else publicPage">
+  <aside class="sidebar">
+    <a class="sidebar-brand" routerLink="/reports">
+      <span class="hospital-cross">+</span>
+      <span>OPD Management</span>
+    </a>
+
+    <nav class="side-nav" aria-label="Main navigation">
+      <a routerLink="/reports" routerLinkActive="active"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+      <a routerLink="/appointments" routerLinkActive="active"><span
+          class="nav-icon">▣</span><span>Appointments</span></a>
+      <a routerLink="/patients" routerLinkActive="active"><span class="nav-icon">♙</span><span>Patients</span></a>
+      <a routerLink="/consultations" routerLinkActive="active"><span
+          class="nav-icon">✚</span><span>Consultations</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-note"><strong>OPD Management</strong><span>Patient care and daily operations</span></div>
+      <button class="sidebar-logout" (click)="logout()"><span>↪</span> Sign out</button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="workspace-header">
+      <div class="header-title">Hospital Management</div>
+      <div class="header-actions">
+        <span class="header-date">{{ todayLabel }}</span>
+        <span class="header-avatar">A</span>
+        <div class="header-user"><strong>{{ auth.currentUser() }}</strong><small>Administrator</small></div>
+        <button class="header-logout" (click)="logout()" aria-label="Sign out">⌄</button>
+      </div>
+    </header>
+    <main class="page">
+      <router-outlet></router-outlet>
+    </main>
+    <footer>OPD Management <span>·</span> Hospital Management</footer>
+  </div>
+</div>
+
+<ng-template #publicPage>
+  <router-outlet></router-outlet>
+</ng-template>

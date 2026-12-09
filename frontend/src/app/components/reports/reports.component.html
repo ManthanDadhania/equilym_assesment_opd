@@ -1,0 +1,47 @@
+<section class="dashboard-heading">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="sub">Welcome back. Here's an overview of your OPD activity.</p>
+  </div>
+  <button class="refresh-button" (click)="refresh()"><span>↻</span> Refresh</button>
+</section>
+
+<div class="report-grid" *ngIf="!loading">
+  <article class="metric-card">
+    <div class="metric-icon appointments-icon">▣</div>
+    <div><p>Appointments</p><strong>{{ summary.todayAppointments }}</strong><small>Scheduled today</small></div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-icon patients-icon">♙</div>
+    <div><p>Patients</p><strong>{{ summary.totalPatients }}</strong><small>Registered records</small></div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-icon doctors-icon">⚕</div>
+    <div><p>Doctors</p><strong>—</strong><small>Not tracked in this module</small></div>
+  </article>
+  <article class="metric-card">
+    <div class="metric-icon completed-icon">✓</div>
+    <div><p>Completed</p><strong>{{ summary.completedConsultations }}</strong><small>Consultations completed</small></div>
+  </article>
+</div>
+<div class="loading-card" *ngIf="loading">Loading dashboard information...</div>
+<p class="error" *ngIf="error">{{ error }}</p>
+
+<section class="dashboard-panels">
+  <article class="dashboard-panel appointment-panel">
+    <div class="panel-heading"><h2>OPD workflow</h2><span class="panel-subtitle">Manage daily activity</span></div>
+    <div class="workflow-list">
+      <a routerLink="/appointments"><span class="workflow-icon blue">▣</span><span><strong>Appointments</strong><small>Book and view today's visits</small></span><span class="panel-arrow">›</span></a>
+      <a routerLink="/patients"><span class="workflow-icon green">♙</span><span><strong>Patients</strong><small>Register and search patient records</small></span><span class="panel-arrow">›</span></a>
+      <a routerLink="/consultations"><span class="workflow-icon purple">✚</span><span><strong>Consultations</strong><small>Record vitals and doctor notes</small></span><span class="panel-arrow">›</span></a>
+    </div>
+  </article>
+
+  <article class="dashboard-panel summary-panel">
+    <div class="panel-heading"><h2>OPD summary</h2><span class="panel-subtitle">Current system totals</span></div>
+    <div class="summary-row"><span>Registered patients</span><strong>{{ summary.totalPatients }}</strong></div>
+    <div class="summary-row"><span>Appointments today</span><strong>{{ summary.todayAppointments }}</strong></div>
+    <div class="summary-row"><span>Completed consultations</span><strong>{{ summary.completedConsultations }}</strong></div>
+    <div class="summary-note">Counts are loaded from the OPD database.</div>
+  </article>
+</section>
